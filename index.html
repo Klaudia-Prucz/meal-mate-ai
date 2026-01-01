@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meal Mate AI</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="theme-color" content="#a8b8ff" />
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <h1>Meal Mate AI</h1>
+      <p class="muted">Logowanie + cele makro (Supabase)</p>
+    </header>
+
+    <div id="status" class="status" data-type="info"></div>
+
+    <!-- AUTH -->
+    <section id="authView" class="card hidden">
+      <h2>Zaloguj się</h2>
+
+      <label class="label">E-mail</label>
+      <input id="email" type="email" placeholder="np. klaudia@mail.com" autocomplete="email" />
+
+      <label class="label">Hasło</label>
+      <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+
+      <div class="row">
+        <button id="btnSignIn" class="btn primary">Zaloguj</button>
+        <button id="btnSignUp" class="btn">Załóż konto</button>
+      </div>
+
+      <p class="muted small">
+        Jeśli po rejestracji Supabase wymaga potwierdzenia maila, zalogujesz się dopiero po potwierdzeniu.
+      </p>
+    </section>
+
+    <!-- APP -->
+    <section id="appView" class="card hidden">
+      <div class="row space">
+        <h2>Twoje cele makro</h2>
+        <button id="btnSignOut" class="btn danger">Wyloguj</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label class="label">Kalorie (kcal)</label>
+          <input id="kcal" type="number" min="0" placeholder="np. 2000" />
+        </div>
+        <div>
+          <label class="label">Białko (g)</label>
+          <input id="protein_g" type="number" min="0" placeholder="np. 120" />
+        </div>
+        <div>
+          <label class="label">Tłuszcze (g)</label>
+          <input id="fat_g" type="number" min="0" placeholder="np. 65" />
+        </div>
+        <div>
+          <label class="label">Węgle (g)</label>
+          <input id="carbs_g" type="number" min="0" placeholder="np. 220" />
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnSaveTargets" class="btn primary">Zapisz cele</button>
+      </div>
+    </section>
+
+    <footer class="footer muted small">
+      PWA: dodaj do ekranu głównego w Chrome.
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
